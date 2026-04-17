@@ -27,70 +27,10 @@ public class Bookshop {
                     checkedOutLister(books);
                     break;
                 case 3:
-                    System.out.println("Which book to check out? Type the book id.\n");
-                    int displayCount = 1;
-                    boolean loopBookChoice = true;
-                    for (int i = 0; i < books.length; i++) {
-                        // check if checked out
-                        if (books[i].getIsCheckedOut() == false) {
-                            System.out.println("Book " + displayCount + ": " + books[i].getTitle());
-                            System.out.println("Book ID: " + books[i].getId());
-                            System.out.println();
-                            displayCount++;
-                        }
-                    }
-                    int bookChoice = input.nextInt();
-                    while (loopBookChoice) {
-                        if (bookChoice == books[0].getId()) {
-                            books[0].checkIn();
-                            System.out.println(books[0].getTitle() + " is checked out!\n");
-                            books[0].setIsCheckedOut(true);
-                            break;
-                        } else if (bookChoice == books[1].getId()) {
-                            books[1].checkIn();
-                            System.out.println(books[1].getTitle() + " is checked out!\n");
-                            books[1].setIsCheckedOut(true);
-                            break;
-                        } else if (bookChoice == books[4].getId()) {
-                            books[4].checkIn();
-                            System.out.println(books[4].getTitle() + " is checked out!\n");
-                            books[4].setIsCheckedOut(true);
-                        } else {
-                            System.out.println("Please enter the correct ID of the listed books.");
-                            break;
-                        }
-                    }
+                    checkOutBook(books, input);
                     break;
                 case 4:
-                    System.out.println("Which book to check back in? Type the book id.\n");
-                    displayCount = 1;
-                    loopBookChoice = true;
-                    for (int i = 0; i < books.length; i++) {
-                        // check if checked out
-                        if (books[i].getIsCheckedOut() == true) {
-                            System.out.println("Book " + displayCount + ": " + books[i].getTitle());
-                            System.out.println("Book ID: " + books[i].getId());
-                            System.out.println();
-                            displayCount++;
-                        }
-                    }
-                    bookChoice = input.nextInt();
-                    while (loopBookChoice) {
-                        if (bookChoice == 808) {
-                            books[2].checkIn();
-                            System.out.println(books[2].getTitle() + " is checked in!\n");
-                            books[2].setIsCheckedOut(false);
-                            break;
-                        } else if (bookChoice == 102) {
-                            books[3].checkIn();
-                            System.out.println(books[3].getTitle() + " is checked in!\n");
-                            books[3].setIsCheckedOut(false);
-                            break;
-                        } else {
-                            System.out.println("Please enter the correct ID of the listed books.");
-                            break;
-                        }
-                    }
+                    checkInBook(books, input);
                     break;
                 case 5:
                     System.out.println("Goodbye.");
@@ -145,6 +85,51 @@ public class Bookshop {
                 System.out.println();
             }
         }
+    }
+
+    public static void checkOutBook(Book[] books, Scanner input) {
+        System.out.println("Which book to check out? Type the book id.\n");
+
+        for (int i = 0; i < books.length; i++) {
+            if (!books[i].getIsCheckedOut()) {
+                System.out.println("ID: " + books[i].getId() + " | Title: " + books[i].getTitle());
+            }
+        }
+
+        int id = input.nextInt();
+        input.nextLine();
+
+        for (int i = 0; i < books.length; i++) {
+            if (books[i].getId() == id && !books[i].getIsCheckedOut()) {
+                System.out.print("Enter your name: ");
+                String name = input.nextLine();
+                books[i].checkOut(name);
+                System.out.println(books[i].getTitle() + " has been checked out!\n");
+                return;
+            }
+        }
+        System.out.println("Book ID not found or already checked out.");
+    }
+
+    public static void checkInBook(Book[] books, Scanner input) {
+        System.out.println("Which book to check back in? Type the book id.\n");
+
+        for (int i = 0; i < books.length; i++) {
+            if (books[i].getIsCheckedOut()) {
+                System.out.println("ID: " + books[i].getId() + " | Title: " + books[i].getTitle());
+            }
+        }
+
+        int id = input.nextInt();
+
+        for (int i = 0; i < books.length; i++) {
+            if (books[i].getId() == id && books[i].getIsCheckedOut()) {
+                books[i].checkIn();
+                System.out.println(books[i].getTitle() + " is checked back in!\n");
+                return;
+            }
+        }
+        System.out.println("Book ID not found or was not checked out.");
     }
 }
 
